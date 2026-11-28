@@ -222,6 +222,19 @@ html[lang=en] #ask .btn{overflow-wrap:normal;word-break:normal}
   .resBtns .btn.red{min-height:40px;font-size:15px}
   .resBtns .btn svg{width:18px;height:18px}.resBtns .btn svg.xlogo{width:15px;height:15px}
 }
+
+/* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。結果を詰めて広告の場所を作る */
+html.tm-adlift #vResult{gap:4px;padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 6px);padding-top:max(62px,calc(env(safe-area-inset-top) + 56px))}
+html.tm-adlift .resWrap{gap:4px}
+html.tm-adlift .cert{padding:6px 12px 4px}
+html.tm-adlift .cert h3{font-size:14px}
+html.tm-adlift #hanko{width:64px}
+html.tm-adlift .bossCmt svg{width:34px}
+html.tm-adlift .resBtns{gap:4px}
+html.tm-adlift .resBtns .btn{min-height:36px}
+html.tm-adlift .resBtns .btn.red{min-height:40px;font-size:17px}
+html.tm-adlift .stats{font-size:11px;gap:1px 12px}
+html.tm-adlift #rCmt,html.tm-adlift .bubble{font-size:13px}
 </style>
 </head>
 <body>
