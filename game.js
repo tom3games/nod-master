@@ -661,6 +661,7 @@ function applyLang() {
   $('#nodLab').textContent = touchDev ? T('nodSp') : T('nodPc')
   $('#nodHint').textContent = touchDev ? T('tapAnywhere') : T('pcHint')
   $('#langLab').textContent = S.lang === 'ja' ? 'EN' : 'JA'
+  $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X')
   $('#bHome').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title')
   document.title = S.lang === 'ja' ? 'うなずきマスター' : 'NOD MASTER'
   drawBoard()

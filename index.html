@@ -55,6 +55,8 @@ button{font-family:inherit;color:inherit;font-size:inherit;font-weight:800}
 .btn.xpost{background:#000;color:#fff}
 .btn svg.xlogo{fill:currentColor;stroke:none;width:20px;height:20px}
 .row{display:flex;gap:10px;width:100%}
+.resBtns .row{display:flex;gap:10px}
+.resBtns #bX{flex:none;width:auto;aspect-ratio:1/1;padding:0}
 .row>.btn{flex:1;min-width:0;padding:0 10px;white-space:nowrap;letter-spacing:0}
 .resBtns .row>.btn{font-size:16px}
 
@@ -218,10 +220,7 @@ html[lang=en] #ask .btn{overflow-wrap:normal;word-break:normal}
   #hanko{width:min(84px,22vh)}
   .stats{font-size:11px;margin-top:3px;padding-top:3px}
   .bossCmt svg{width:40px}.bossCmt p{font-size:12px;padding:5px 10px}
-  .resBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
-  .resBtns .row{display:contents}
-  #bAgain{grid-area:1/1}#bX{grid-area:1/2}
-  .resBtns .btn{min-height:40px;font-size:13px;padding:0 6px;gap:4px;white-space:nowrap;letter-spacing:0}
+      .resBtns .btn{min-height:40px;font-size:13px;padding:0 6px;gap:4px;white-space:nowrap;letter-spacing:0}
   .resBtns .btn.red{min-height:40px;font-size:15px}
   .resBtns .btn svg{width:18px;height:18px}.resBtns .btn svg.xlogo{width:15px;height:15px}
 }
@@ -305,9 +304,9 @@ html.tm-adlift #rCmt,html.tm-adlift .bubble{font-size:13px}
     </div>
     <div class="bossCmt"><svg viewBox="0 0 64 64" id="rFace"></svg><p id="rCmt"></p></div>
     <div class="resBtns">
-      <button class="btn red" id="bAgain"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg><span data-t="again"></span></button>
       <div class="row">
-        <button class="btn xpost" id="bX" type="button"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span data-t="xPost"></span></button>
+      <button class="btn red" id="bAgain"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg><span data-t="again"></span></button>
+              <button class="btn xpost" id="bX" type="button" aria-label="Xでポスト"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button>
       </div>
     </div>
   </div>
@@ -338,7 +337,7 @@ html.tm-adlift #rCmt,html.tm-adlift .bubble{font-size:13px}
 </script>
 <script src="snd.js?v=3"></script>
 <script src="data.js?v=4"></script>
-<script type="module" src="game.js?v=4"></script>
+<script type="module" src="game.js?v=5"></script>
 <script src="support.js?v=7" data-ja="お茶" data-en="tea"></script>
 </body>
 </html>

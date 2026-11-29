@@ -58,7 +58,7 @@ const xCheck = async (p, ns, want, tag, pub) => {
   await p.evaluate(() => { window.__opened = []; window.open = (...a) => { window.__opened.push(a); return null } })
   const vis = await p.isVisible('#bX'); expect(vis, 'Xボタンが見えない')
   await p.click('#bX')
-  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').textContent.trim(), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
+  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').getAttribute('aria-label'), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
   expect(r.o.length === 1, 'open回数 ' + r.o.length)
   const [href, target, feat] = r.o[0], u = new URL(href), text = u.searchParams.get('text')
   expect(href.startsWith('https://x.com/intent/post?') && target === '_blank' && /noopener/.test(feat), href + ' ' + target + ' ' + feat)
