@@ -255,9 +255,9 @@ await t('結果画像: 1080x1350 で中身が描けている', async () => {
   const r = await p.evaluate(() => { const c = nm.makeCard(), x = c.getContext('2d'); const d = x.getImageData(40, 140, 1000, 600).data; let s = 0, s2 = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 53) { const v = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; s += v; s2 += v * v; n++ } return { w: c.width, h: c.height, v: Math.round(s2 / n - (s / n) ** 2), url: c.toDataURL('image/png').slice(0, 30) } })
   expect(r.w === 1080 && r.h === 1350 && r.v > 300, JSON.stringify(r)); return r.v
 })
-await t('結果画像: 「画像を保存」でPNGがダウンロードされる', async () => {
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#bSave')])
-  const path = ROOT + '/shots/card.png'; await dl.saveAs(path); const sz = statSync(path).size; expect(dl.suggestedFilename() === 'nod-master.png' && sz > 50000, sz); return sz
+await t('結果: 画像を保存ボタンは無く、家ボタン（タイトルへ）が左上にある', async () => {
+  const r = await p.evaluate(() => { const h = document.querySelector('#bHome'), b = h.getBoundingClientRect(); return { save: !!document.querySelector('#bSave'), title: !!document.querySelector('#bTitle'), label: h.getAttribute('aria-label'), w: b.width, h: b.height, l: b.left, t: b.top } })
+  expect(!r.save && !r.title && r.label === 'タイトルへ' && r.w >= 40 && r.h >= 40 && r.l < 60 && r.t < 60, JSON.stringify(r)); return r.label
 })
 await t('Xでポスト: 押すと結果入りの x.com/intent/post が新しいタブで開く', async () => {
   const w = await p.evaluate(() => [nm.G.result.grade.ja, nm.G.result.grade.tja])

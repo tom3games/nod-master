@@ -661,6 +661,7 @@ function applyLang() {
   $('#nodLab').textContent = touchDev ? T('nodSp') : T('nodPc')
   $('#nodHint').textContent = touchDev ? T('tapAnywhere') : T('pcHint')
   $('#langLab').textContent = S.lang === 'ja' ? 'EN' : 'JA'
+  $('#bHome').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title')
   document.title = S.lang === 'ja' ? 'うなずきマスター' : 'NOD MASTER'
   drawBoard()
   if (S.view === 'result' && G && G.result) { G.result = computeResult(G.st, G.mood); fillResult(); if (G.rt >= 2.9) $('#hanko').classList.add('on') }
@@ -760,9 +761,8 @@ function boot() {
   on('#bHowBack', () => { Snd.sfx('tap'); go('title') })
   on('#bHowGo', () => { Snd.sfx('tap'); try { localStorage.setItem('nm.played', '1') } catch (e) {} S.firstPlay = false; startGame() })
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
-  on('#bSave', () => saveImage())
   on('#bX', () => { Snd.sfx('tap'); openX() })
-  on('#bTitle', () => { Snd.sfx('tap'); go('title') })
+  on('#bHome', () => { Snd.sfx('tap'); go('title') })
   on('#bA0', () => choose(0)); on('#bA1', () => choose(1))
   on('#bLang', () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('nm.lang', S.lang) } catch (e) {} applyLang() })
   on('#bMute', () => { Snd.setMute(!Snd.muted); $('#icOn').hidden = Snd.muted; $('#icOff').hidden = !Snd.muted; try { localStorage.setItem('nm.mute', Snd.muted ? '1' : '0') } catch (e) {} })
