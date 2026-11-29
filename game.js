@@ -657,6 +657,7 @@ function go(v) {
 function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of $$('[data-t]')) { const v = T(el.dataset.t); if (el.dataset.html) el.innerHTML = v; else el.textContent = v }
+  $('#bHow').setAttribute('aria-label', T('how'))
   $('#how1').innerHTML = touchDev ? T('how1sp') : T('how1pc')
   $('#nodLab').textContent = touchDev ? T('nodSp') : T('nodPc')
   $('#nodHint').textContent = touchDev ? T('tapAnywhere') : T('pcHint')
