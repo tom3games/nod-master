@@ -330,7 +330,7 @@ await t('韓国語: ?lang=ko と韓国語の端末で韓国語、ボタンが JA
   await b.click('#bLang'); await b.mouse.click(8, 300); const closed = await b.evaluate(() => document.querySelector('#langMenu').hidden)
   await b.click('#bLang'); await b.click('#bStart', { force: true }); const through = await b.evaluate(() => nm.S.view === 'title' && document.querySelector('#langMenu').hidden)
   await c2.close()
-  expect(k1[0] === 'ko' && k1[1] === 'KO' && k2 === 'ko' && items === '日本語:false,English:false,한국어:true' && seq.join() === 'ja,en,ko' && closed && through, JSON.stringify({ k1, k2, items, seq, closed, through })); return { k1, seq }
+  expect(k1[0] === 'ko' && k1[1] === '한국' && k2 === 'ko' && items === '日本語:false,English:false,한국어:true' && seq.join() === 'ja,en,ko' && closed && through, JSON.stringify({ k1, k2, items, seq, closed, through })); return { k1, seq }
 })
 await t('韓国語: 結果画像と X のポストが韓国語で作れる', async () => {
   const q = await open(browser, { viewport: { width: 390, height: 844 } }); await setL(q, 'ko')

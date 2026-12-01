@@ -1,7 +1,7 @@
 // 言語ボタン（2026-12-02）: 地球アイコン＋今の言語（JA/EN/KO）＋▾。押すと「日本語 / English / 한국어」の一覧が開いて選ぶ。
 // 外を押すと閉じ、その1回は下のボタンに通さない。使い方: const lm = LangMenu(btn, { langs, get, set }); 言語が変わったら lm.refresh()
 window.LangMenu = function (btn, o) {
-  var NAMES = { ja: '日本語', en: 'English', ko: '한국어' }, CODE = { ja: 'JA', en: 'EN', ko: 'KO' }
+  var NAMES = { ja: '日本語', en: 'English', ko: '한국어' }, CODE = { ja: 'JA', en: 'EN', ko: '한국' }
   if (!document.getElementById('langMenuCss')) {
     var st = document.createElement('style'); st.id = 'langMenuCss'
     st.textContent = '[data-lm]{display:inline-flex;align-items:center;justify-content:center}[data-lm]::after{content:"";margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8}' +
