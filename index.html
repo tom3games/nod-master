@@ -24,6 +24,9 @@
   --font:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;
 }
 html{background:var(--navy);touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 韓国語（2026-12-02） */
+:root:lang(ko){--font:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif}
+:lang(ko) body{word-break:keep-all}
 html,body{height:100%;color:var(--ink);font-family:var(--font);-webkit-tap-highlight-color:transparent;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
 body{overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,canvas{touch-action:manipulation}
@@ -344,7 +347,8 @@ html.tm-adlift #rCmt,html.tm-adlift .bubble{font-size:13px}
 </script>
 <script src="snd.js?v=4"></script>
 <script src="data.js?v=5"></script>
-<script type="module" src="game.js?v=9"></script>
-<script src="support.js?v=7" data-ja="お茶" data-en="tea"></script>
+<script src="ko.js?v=10"></script>
+<script type="module" src="game.js?v=10"></script>
+<script src="support.js?v=8" data-ja="お茶" data-en="tea" data-ko="차"></script>
 </body>
 </html>

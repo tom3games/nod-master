@@ -5,6 +5,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t
 const STEP = 1 / 60
 const touchDev = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || ('ontouchstart' in window && navigator.maxTouchPoints > 0)
+const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한' }
 const S = { lang: 'ja', view: 'title', paused: false, firstPlay: true, time: 0 }
 const T = k => UI[S.lang][k]
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -82,21 +83,22 @@ const wbMat = new THREE.MeshLambertMaterial({ color: '#ffffff' })
   box(g, 0.05, 0.9, 0.05, '#888', -0.9, 0.45, 0); box(g, 0.05, 0.9, 0.05, '#888', 0.9, 0.45, 0); box(g, 2.0, 0.05, 0.12, '#aeb3ba', 0, 0.9, 0.05)
 })()
 function drawBoard() {
-  const ja = S.lang === 'ja'
+  const ja = S.lang === 'ja', ko = S.lang === 'ko'
+  const W3 = (a, b, c) => ko ? c : ja ? a : b
   if (wbMat.map) wbMat.map.dispose()
   wbMat.map = canvasTex(640, 384, (x, w, h) => {
     x.fillStyle = '#fbfbf8'; x.fillRect(0, 0, w, h)
-    x.font = '900 40px ' + getComputedStyle(document.body).fontFamily; x.fillStyle = '#1d4fd8'; x.fillText(ja ? '第4四半期 バリュー戦略' : 'Q4 VALUE STRATEGY', 26, 56)
+    x.font = '900 40px ' + getComputedStyle(document.body).fontFamily; x.fillStyle = '#1d4fd8'; x.fillText(W3('第4四半期 バリュー戦略', 'Q4 VALUE STRATEGY', '4분기 밸류 전략'), 26, 56)
     x.strokeStyle = '#222'; x.lineWidth = 4; x.beginPath(); x.moveTo(40, 320); x.lineTo(40, 100); x.moveTo(40, 320); x.lineTo(330, 320); x.stroke()
     x.strokeStyle = '#d7263d'; x.lineWidth = 7; x.beginPath(); x.moveTo(50, 300); x.lineTo(120, 280); x.lineTo(170, 295); x.lineTo(230, 240); x.lineTo(270, 250); x.lineTo(330, 80); x.stroke()
     x.fillStyle = '#d7263d'; x.beginPath(); x.moveTo(345, 50); x.lineTo(310, 82); x.lineTo(345, 96); x.fill()
-    x.font = '900 28px sans-serif'; x.fillStyle = '#222'; x.fillText(ja ? '気合' : 'GRIT', 250, 160)
+    x.font = '900 28px sans-serif'; x.fillStyle = '#222'; x.fillText(W3('気合', 'GRIT', '기합'), 250, 160)
     x.fillStyle = '#ffe36e'; x.fillRect(390, 90, 210, 120); x.fillStyle = '#222'; x.font = '900 30px ' + getComputedStyle(document.body).fontFamily
-    x.fillText(ja ? 'シナジー' : 'SYNERGY', 410, 140); x.fillText(ja ? '×∞' : 'x INFINITY', 410, 185)
+    x.fillText(W3('シナジー', 'SYNERGY', '시너지'), 410, 140); x.fillText(W3('×∞', 'x INFINITY', '×∞'), 410, 185)
     x.font = '900 30px ' + getComputedStyle(document.body).fontFamily; x.fillStyle = '#1d4fd8'
-    x.fillText(ja ? '売上 = 気合 × 根性' : 'SALES = GRIT x HUSTLE', 360, 270)
+    x.fillText(W3('売上 = 気合 × 根性', 'SALES = GRIT x HUSTLE', '매출 = 기합 × 근성'), 360, 270)
     x.strokeStyle = '#d7263d'; x.lineWidth = 4; x.beginPath(); x.ellipse(490, 325, 110, 36, 0, 0, 7); x.stroke()
-    x.fillStyle = '#d7263d'; x.fillText(ja ? '全集中！' : 'FOCUS!!', 420, 336)
+    x.fillStyle = '#d7263d'; x.fillText(W3('全集中！', 'FOCUS!!', '전집중!'), 420, 336)
   })
   wbMat.needsUpdate = true
 }
@@ -325,7 +327,7 @@ const BOSS_HEAD = () => { B.head.getWorldPosition(tv); return toScreen(tv.x, tv.
 // ================= ゲーム =================
 let G = null
 function makeScript(seed, lang) {
-  const r = rng(seed), L = TALK[lang], Q = ASKS[lang], ja = lang === 'ja'
+  const r = rng(seed), L = TALK[lang], Q = ASKS[lang], ja = lang !== 'en'
   const ev = []; let t = 0
   const cps = tt => ja ? 11 + tt / 60 * 8 : 23 + tt / 60 * 16
   const gap = tt => lerp(0.75, 0.42, clamp(tt / 55, 0, 1))
@@ -346,7 +348,7 @@ function makeScript(seed, lang) {
     const op = r() < 0.55 ? pick(r, L.open) : '', mids = []; for (let k = 0; k < nMid; k++) mids.push(mid())
     const end = cue ? pick(r, L.cue) : trap ? pick(r, L.trap) : pick(r, L.tail), lim = ja ? 38 : 84
     let body = op + mids.join(''); if ([...body + end].length > lim) body = mids.join(''); if ([...body + end].length > lim) body = mids.slice(0, 2).join('')
-    if (ja) body = body.replace(/(て|を|で|に)$/, '$1、')
+    if (lang === 'ja') body = body.replace(/(て|を|で|に)$/, '$1、')
     line(body, end, cue, trap); lastTail = !cue && !trap
   }
   // 「〜ね？」が少ない台本は、ぼやき行を「〜ね？」に替えて8回以上にする（時刻は引き直す）
@@ -500,7 +502,7 @@ function computeResult(st, mood) {
   const score = Math.round(nodPts + st.askGood * 8 - st.askBad * 3 - st.askTimeout * 5 + (mood - 50) * 0.4 - st.shirome * 15)
   const grade = GRADES.find(g => score >= g.min && st.shirome <= g.shiromeMax)
   const X = EXTRA_CMT[S.lang], nods = st.perfect + st.good + st.early + st.late + st.extra + (st.trap || 0)
-  let cmt = S.lang === 'ja' ? grade.cja : grade.cen
+  let cmt = grade['c' + S.lang]
   if (nods === 0) cmt = X.noNod
   else if (st.shirome >= 3) cmt = X.manyShirome
   else if (mood < 15) cmt = X.angry
@@ -531,8 +533,8 @@ function resultStep(dt) {
   A.talking = G.rt > 2.9 && G.rt < 4.2
 }
 function fillResult() {
-  const R = G.result, st = G.st, g = R.grade, ja = S.lang === 'ja'
-  $('#rTitle').textContent = ja ? `「${g.tja}」` : `"${g.ten}"`
+  const R = G.result, st = G.st, g = R.grade
+  $('#rTitle').textContent = S.lang === 'ja' ? `「${g.tja}」` : S.lang === 'ko' ? `“${g.tko}”` : `"${g.ten}"`
   const tm = T('times'), miss = st.early + st.late + st.miss + (st.trap || 0)
   $('#rStats').innerHTML = [
     [T('sPerfect'), `${st.perfect}${tm}`], [T('sGood'), `${st.good}${tm}`], [T('sMiss'), `${miss}${tm}`, miss > 0],
@@ -544,13 +546,13 @@ function fillResult() {
   $('#rCmt').textContent = R.cmt
 }
 function hankoSVG(g) {
-  const ja = S.lang === 'ja', big = ja ? g.ja : g.en
+  const ja = S.lang !== 'en', big = g[S.lang]
   const fs = ja ? (big.length > 2 ? 52 : 64) : (big.length > 7 ? 26 : 32)
   return `<defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
   <g filter="url(#rough)" fill="${g.color}" stroke="${g.color}"><circle cx="100" cy="100" r="88" fill="none" stroke-width="10"/><circle cx="100" cy="100" r="72" fill="none" stroke-width="3"/>
-  <text x="100" y="62" font-size="${ja ? 22 : 15}" font-weight="900" text-anchor="middle" stroke="none" font-family="sans-serif">${ja ? '社畜検定' : 'OFFICE DRONE'}</text>
+  <text x="100" y="62" font-size="${ja ? 22 : 15}" font-weight="900" text-anchor="middle" stroke="none" font-family="sans-serif">${S.lang === 'ko' ? '사축 검정' : ja ? '社畜検定' : 'OFFICE DRONE'}</text>
   <text x="100" y="${ja ? 124 : 116}" font-size="${fs}" font-weight="900" text-anchor="middle" stroke="none" font-family="sans-serif">${esc(big)}</text>
-  <text x="100" y="158" font-size="${ja ? 20 : 15}" font-weight="900" text-anchor="middle" stroke="none" font-family="sans-serif">${ja ? '認定' : 'CERTIFIED'}</text></g>`
+  <text x="100" y="158" font-size="${ja ? 20 : 15}" font-weight="900" text-anchor="middle" stroke="none" font-family="sans-serif">${S.lang === 'ko' ? '인증' : ja ? '認定' : 'CERTIFIED'}</text></g>`
 }
 // 上司の顔アイコン（機嫌で表情と顔色が変わる）
 function bossFace(mood) {
@@ -661,9 +663,9 @@ function applyLang() {
   $('#how1').innerHTML = touchDev ? T('how1sp') : T('how1pc')
   $('#nodLab').textContent = touchDev ? T('nodSp') : T('nodPc')
   $('#nodHint').textContent = touchDev ? T('tapAnywhere') : T('pcHint')
-  $('#langLab').textContent = S.lang === 'ja' ? 'EN' : 'JA'
-  $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X')
-  document.title = S.lang === 'ja' ? 'うなずきマスター' : 'NOD MASTER'
+  $('#langLab').textContent = LANG_LABEL[LANGS[(LANGS.indexOf(S.lang) + 1) % LANGS.length]]
+  $('#bX').setAttribute('aria-label', T('xPost'))
+  document.title = ({ ja: 'うなずきマスター', en: 'NOD MASTER', ko: '끄덕임 마스터' })[S.lang]
   drawBoard()
   if (S.view === 'result' && G && G.result) { G.result = computeResult(G.st, G.mood); fillResult(); if (G.rt >= 2.9) $('#hanko').classList.add('on') }
   frameCamera()
@@ -671,7 +673,7 @@ function applyLang() {
 
 // ---------- 結果を1枚の画像に
 function makeCard() {
-  const R = G.result, st = G.st, g = R.grade, ja = S.lang === 'ja'
+  const R = G.result, st = G.st, g = R.grade, ja = S.lang !== 'en', ko = S.lang === 'ko'
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d')
   const ff = getComputedStyle(document.body).fontFamily
   const bg = x.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, '#2a3a66'); bg.addColorStop(1, '#0e1630'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350)
@@ -679,7 +681,7 @@ function makeCard() {
   // タイトル
   x.textAlign = 'center'; x.lineJoin = 'round'
   const outl = (s, px, py, size, fill, sw = 12) => { x.font = `900 ${size}px ${ff}`; x.lineWidth = sw; x.strokeStyle = '#16161d'; x.strokeText(s, px, py); x.fillStyle = fill; x.fillText(s, px, py) }
-  outl(ja ? 'うなずきマスター' : 'NOD MASTER', 540, 104, 76, '#ffd23f')
+  outl(ko ? '끄덕임 마스터' : ja ? 'うなずきマスター' : 'NOD MASTER', 540, 104, 76, '#ffd23f')
   // 3Dの場面
   const sw = 1000, sh = 600, oldW = innerWidth, oldH = innerHeight
   renderer.setPixelRatio(1); renderer.setSize(sw, sh, false)
@@ -698,16 +700,16 @@ function makeCard() {
   x.fillStyle = '#fffdf6'; roundRect(x, 40, 780, 1000, 470, 28); x.fill(); x.lineWidth = 8; x.strokeStyle = '#16161d'; x.stroke()
   x.lineWidth = 3; x.strokeStyle = '#b89a4a'; roundRect(x, 58, 798, 964, 434, 18); x.stroke()
   x.textAlign = 'center'; x.fillStyle = '#6b4e12'; x.font = `900 40px ${ff}`; x.fillText(T('resultHead'), 540, 856)
-  x.textAlign = 'left'; x.fillStyle = '#16161d'; x.font = `900 ${ja ? 58 : 50}px ${ff}`; x.fillText(ja ? `「${g.tja}」` : `"${g.ten}"`, 86, 940)
+  x.textAlign = 'left'; x.fillStyle = '#16161d'; x.font = `900 ${ja ? 58 : 50}px ${ff}`; x.fillText(ko ? `“${g.tko}”` : ja ? `「${g.tja}」` : `"${g.ten}"`, 86, 940)
   x.font = `700 34px ${ff}`; const miss = st.early + st.late + st.miss + (st.trap || 0), tm = T('times')
   const rows = [[T('sPerfect'), st.perfect + tm], [T('sShirome'), st.shirome + tm], [T('sMiss'), miss + tm], [T('sMood'), R.mood + '%']]
   rows.forEach(([a, b], i) => { x.fillStyle = '#333'; x.textAlign = 'left'; x.fillText(a, 96, 1012 + i * 54); x.textAlign = 'right'; x.font = `900 36px ${ff}`; x.fillStyle = '#16161d'; x.fillText(b, 640, 1012 + i * 54); x.font = `700 34px ${ff}` })
   // ハンコ
   x.save(); x.translate(850, 1060); x.rotate(-0.24); x.strokeStyle = x.fillStyle = g.color; x.globalAlpha = 0.92
   x.lineWidth = 16; x.beginPath(); x.arc(0, 0, 150, 0, 7); x.stroke(); x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 124, 0, 7); x.stroke()
-  x.textAlign = 'center'; x.font = `900 ${ja ? 36 : 24}px ${ff}`; x.fillText(ja ? '社畜検定' : 'OFFICE DRONE', 0, -62)
-  const big = ja ? g.ja : g.en; x.font = `900 ${ja ? (big.length > 2 ? 84 : 104) : (big.length > 7 ? 44 : 54)}px ${ff}`; x.fillText(big, 0, ja ? 36 : 20)
-  x.font = `900 ${ja ? 32 : 24}px ${ff}`; x.fillText(ja ? '認定' : 'CERTIFIED', 0, 100)
+  x.textAlign = 'center'; x.font = `900 ${ja ? 36 : 24}px ${ff}`; x.fillText(ko ? '사축 검정' : ja ? '社畜検定' : 'OFFICE DRONE', 0, -62)
+  const big = g[S.lang]; x.font = `900 ${ja ? (big.length > 2 ? 84 : 104) : (big.length > 7 ? 44 : 54)}px ${ff}`; x.fillText(big, 0, ja ? 36 : 20)
+  x.font = `900 ${ja ? 32 : 24}px ${ff}`; x.fillText(ko ? '인증' : ja ? '認定' : 'CERTIFIED', 0, 100)
   x.restore()
   x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.8)'; x.font = `700 28px ${ff}`; x.fillText('tom3games.github.io/nod-master', 540, 1306)
   return c
@@ -715,7 +717,7 @@ function makeCard() {
 function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath() }
 function wrapText(x, s, w) {
   const out = []; let cur = ''
-  const tokens = S.lang === 'ja' ? [...s] : s.split(/(\s+)/)
+  const tokens = S.lang !== 'en' ? [...s] : s.split(/(\s+)/)
   for (const ch of tokens) { if (x.measureText(cur + ch).width > w && cur) { out.push(cur.trim()); cur = ch.trimStart() } else cur += ch }
   if (cur) out.push(cur.trim()); return out
 }
@@ -725,7 +727,7 @@ async function saveImage() {
   try {
     const file = new File([blob], name, { type: 'image/png' })
     if (navigator.canShare && navigator.canShare({ files: [file] }) && touchDev) {
-      await navigator.share({ files: [file], text: T('shareText').replace('{g}', S.lang === 'ja' ? g.ja : g.en), url: 'https://tom3games.github.io/nod-master/' }); toast(T('shared')); return blob
+      await navigator.share({ files: [file], text: T('shareText').replace('{g}', g[S.lang]), url: 'https://tom3games.github.io/nod-master/' }); toast(T('shared')); return blob
     }
   } catch (e) { if (e && e.name === 'AbortError') return blob }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove()
@@ -733,7 +735,7 @@ async function saveImage() {
 }
 const PUBLIC_URL = 'https://tom3games.github.io/nod-master/'
 function xPost() {
-  const g = G.result.grade, text = T('xText').replace('{g}', S.lang === 'ja' ? g.ja : g.en).replace('{t}', S.lang === 'ja' ? g.tja : g.ten)
+  const g = G.result.grade, text = T('xText').replace('{g}', g[S.lang]).replace('{t}', g['t' + S.lang])
   return { text, url: PUBLIC_URL, href: `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(PUBLIC_URL)}` }
 }
 function openX() { if (!G || !G.result) return; window.open(xPost().href, '_blank', 'noopener') }
@@ -752,7 +754,10 @@ function loop() {
 
 // ---------- 起動
 function boot() {
-  try { const l = localStorage.getItem('nm.lang'); S.lang = l || ((navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en') } catch (e) { S.lang = (navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en' }
+  // 言語: ?lang=ko などで固定 → 保存値 → 端末の言語（ja→ja、ko→ko、それ以外 en）
+  { const nl = (navigator.language || 'ja').toLowerCase(), q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); let sv = null
+    try { sv = localStorage.getItem('nm.lang') } catch (e) {}
+    S.lang = LANGS.includes(q) ? q : LANGS.includes(sv) ? sv : nl.startsWith('ja') ? 'ja' : nl.startsWith('ko') ? 'ko' : 'en' }
   try { if (localStorage.getItem('nm.mute') === '1') { Snd.muted = true; $('#icOn').hidden = true; $('#icOff').hidden = false } } catch (e) {}
   try { S.firstPlay = localStorage.getItem('nm.played') !== '1' } catch (e) {}
   applyLang()
@@ -764,7 +769,7 @@ function boot() {
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
   on('#bX', () => { Snd.sfx('tap'); openX() })
   on('#bA0', () => choose(0)); on('#bA1', () => choose(1))
-  on('#bLang', () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('nm.lang', S.lang) } catch (e) {} applyLang() })
+  on('#bLang', () => { S.lang = LANGS[(LANGS.indexOf(S.lang) + 1) % LANGS.length]; try { localStorage.setItem('nm.lang', S.lang) } catch (e) {} applyLang() })
   on('#bMute', () => { Snd.setMute(!Snd.muted); $('#icOn').hidden = Snd.muted; $('#icOff').hidden = !Snd.muted; try { localStorage.setItem('nm.mute', Snd.muted ? '1' : '0') } catch (e) {} })
   $('#vPlay').addEventListener('pointerdown', e => { if (e.target.closest('#ask,#corner')) return; e.preventDefault(); Snd.init(); nod() })
   window.addEventListener('keydown', e => {
