@@ -663,7 +663,7 @@ function applyLang() {
   $('#how1').innerHTML = touchDev ? T('how1sp') : T('how1pc')
   $('#nodLab').textContent = touchDev ? T('nodSp') : T('nodPc')
   $('#nodHint').textContent = touchDev ? T('tapAnywhere') : T('pcHint')
-  $('#langLab').textContent = LANG_LABEL[LANGS[(LANGS.indexOf(S.lang) + 1) % LANGS.length]]
+  if (window.__lm) window.__lm.refresh()
   $('#bX').setAttribute('aria-label', T('xPost'))
   document.title = ({ ja: 'うなずきマスター', en: 'NOD MASTER', ko: '끄덕임 마스터' })[S.lang]
   drawBoard()
@@ -769,7 +769,7 @@ function boot() {
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
   on('#bX', () => { Snd.sfx('tap'); openX() })
   on('#bA0', () => choose(0)); on('#bA1', () => choose(1))
-  on('#bLang', () => { S.lang = LANGS[(LANGS.indexOf(S.lang) + 1) % LANGS.length]; try { localStorage.setItem('nm.lang', S.lang) } catch (e) {} applyLang() })
+  window.__lm = LangMenu($('#bLang'), { langs: LANGS, get: () => S.lang, set: l => { S.lang = l; try { localStorage.setItem('nm.lang', S.lang) } catch (e) {} Snd.init(); applyLang() } })
   on('#bMute', () => { Snd.setMute(!Snd.muted); $('#icOn').hidden = Snd.muted; $('#icOff').hidden = !Snd.muted; try { localStorage.setItem('nm.mute', Snd.muted ? '1' : '0') } catch (e) {} })
   $('#vPlay').addEventListener('pointerdown', e => { if (e.target.closest('#ask,#corner')) return; e.preventDefault(); Snd.init(); nod() })
   window.addEventListener('keydown', e => {
